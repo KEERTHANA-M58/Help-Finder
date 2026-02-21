@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Local Help Finder</title>
+<style>
+body { font-family: Arial; background:#f2f2f2; text-align:center; }
+form, .list { background:white; padding:15px; margin:15px auto; width:300px; border-radius:10px;}
+button { background:green; color:white; padding:8px; border:none;}
+</style>
+</head>
+
+<body>
+<h2>Community Help Finder</h2>
+
+<form method="POST" action="/add">
+<input name="name" placeholder="Name" required><br><br>
+<input name="service" placeholder="Service (Blood Donor, Plumber...)" required><br><br>
+<input name="phone" placeholder="Phone Number" required><br><br>
+<input name="location" placeholder="Location" required><br><br>
+<button>Add Helper</button>
+</form>
+
+<div class="list">
+<h3>Available Helpers</h3>
+<ul id="helpers"></ul>
+</div>
+
+<script>
+fetch('/helpers')
+.then(res=>res.json())
+.then(data=>{
+let ul=document.getElementById('helpers');
+data.forEach(h=>{
+ul.innerHTML+=`<li><b>${h.name}</b> - ${h.service} - ${h.phone} (${h.location})</li>`;
+});
+});
+</script>
+
+</body>
+</html>
